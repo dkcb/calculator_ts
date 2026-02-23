@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Calculator
 
 on:
   push:
@@ -15,40 +15,54 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test-and-build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
           cache: 'npm'
-          
-      - name: Install dependencies
+
+      - name: Install Dependencies
         run: npm ci
-        
+
       - name: Run Tests
         run: npm test
-        
+
+      - name: Build TypeScript
+        run: npm run build
+        # This creates the /dist folder with app.js inside
+
+      - name: Assemble Site
+        run: |
+          # 1. Create a clean folder for deployment
+          mkdir public_html
+          
+          # 2. Copy the GUI files (HTML/CSS)
+          cp src/index.html public_html/
+          cp src/style.css public_html/
+          
+          # 3. Copy the Compiled JS (from dist to the same folder)
+          cp dist/src/*.js public_html/
+          
+          # 4. FIX THE SCRIPT TAG AUTOMATICHALLY
+          # This command looks inside index.html and changes 
+          # <script src="app.js"> (or similar) to just <script src="./app.js">
+          sed -i 's|src=".*app.js"|src="./app.js"|g' public_html/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
-        
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Specify directory to upload
-          path: '.'
+          # Upload ONLY the clean folder we just made
+          path: './public_html'
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: test-and-build
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
