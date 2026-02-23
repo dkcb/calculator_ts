@@ -1,0 +1,13 @@
+{ 
+  "name": "Institutional SDD Lab", 
+  "dockerComposeFile": "docker-compose.yml", 
+  "service": "dev-env", 
+  "workspaceFolder": "/workspace", 
+  "customizations": { 
+    "vscode": { 
+      "extensions": ["RooVeterinaryInc.roo-cline", "esbenp.prettier-vscode", "firsttris.vscode-jest-runner", "stoplight.spectral"] 
+    } 
+  }, 
+  "remoteUser": "node", 
+  "postCreateCommand": "npm install" 
+} 

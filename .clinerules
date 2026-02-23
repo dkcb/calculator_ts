@@ -1,0 +1,4 @@
+# Spec-Driven Development Protocol 
+1. READ /specs FIRST. 
+2. WRITE failing /tests SECOND. 
+3. WRITE /src LAST. 

@@ -1,0 +1,1 @@
+The application is a web-based Calculator App. It requires a modern CSS GUI with buttons for 0-9, Add, Subtract, Multiply, Divide, and Equals. It must also feature a 'Currency Convert' button (USD to EUR). The core math logic must be in TypeScript.

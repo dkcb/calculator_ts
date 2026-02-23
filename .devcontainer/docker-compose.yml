@@ -1,0 +1,28 @@
+version: '3.8' 
+services: 
+  dev-env: 
+    build: . 
+    volumes: 
+      - ../:/workspace:cached 
+    command: sleep infinity 
+    networks: 
+      - sdd-matrix 
+    depends_on: 
+      n8n: 
+        condition: service_healthy 
+  n8n: 
+    image: n8nio/n8n:latest 
+    ports: 
+      - "5678:5678" 
+    environment: 
+      - N8N_HOST=n8n 
+    networks: 
+      - sdd-matrix 
+    healthcheck: 
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:5678/healthz"] 
+      interval: 10s 
+      timeout: 5s 
+      retries: 30 
+      start_period: 30s 
+networks: 
+  sdd-matrix: 

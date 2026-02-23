@@ -1,0 +1,88 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #282c34;
+    font-family: 'Arial', sans-serif;
+}
+
+.calculator {
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    background-color: #3c4049;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+    padding: 20px;
+    width: 350px; /* Fixed width for a classic calculator look */
+}
+
+.display {
+    grid-column: 1 / -1;
+    background-color: #20232a;
+    padding: 20px;
+    text-align: right;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    word-wrap: break-word;
+    color: white;
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: #aaa;
+    min-height: 20px;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    min-height: 40px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 20px;
+    font-size: 1.5rem;
+    background-color: #e0e0e0;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #ccc;
+}
+
+button[data-operation], button[data-all-clear], button[data-delete] {
+    background-color: #ff9500;
+    color: white;
+}
+
+button[data-operation]:hover, button[data-delete]:hover {
+    background-color: #e08a00;
+}
+
+button[data-all-clear] {
+    background-color: #505050;
+}
+
+button[data-all-clear]:hover {
+    background-color: #444444;
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+button[data-currency-convert] {
+    background-color: #007bff; /* Distinct color for the new feature */
+    color: white;
+    font-size: 1.1rem;
+}
+
+button[data-currency-convert]:hover {
+    background-color: #0056b3;
+}
