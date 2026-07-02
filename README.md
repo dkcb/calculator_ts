@@ -1,5 +1,7 @@
 # calculator_ts
 
+![tests](https://github.com/dkcb/calculator_ts/actions/workflows/ci.yml/badge.svg)
+
 A small **web-based calculator** with its core math logic written in **TypeScript** and covered by **Jest** tests. Built as a spec-driven development (SDD) exercise: behavior is defined first in [`specs/calculator-spec.md`](specs/calculator-spec.md), then implemented and tested against it.
 
 ## Features
