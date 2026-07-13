@@ -1,5 +1,5 @@
 { 
-  "name": "agentic-sdd-lab", 
+  "name": "calculator_ts", 
   "version": "1.0.0", 
   "scripts": { 
     "test": "jest", 
